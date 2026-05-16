@@ -12,8 +12,8 @@ export function SidebarCollapseToggle({
   mainWidth,
   subWidth,
 }: SidebarCollapseToggleProps) {
-  const { isMainCollapsed, toggleMainCollapsed } = useSidebar();
-  const collapsed = isMainCollapsed;
+  const { isMainShrunk, toggleMainCollapsed } = useSidebar();
+  const collapsed = isMainShrunk;
 
   return (
     <button

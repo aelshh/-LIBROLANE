@@ -8,7 +8,7 @@ import { SidebarCollapseToggle } from "./SidebarCollapseToggle";
 export function SidebarShell() {
   const {
     isMobile,
-    isMainCollapsed,
+    isMainShrunk,
     isDrawerOpen,
     isSubSidebarOpen,
     expandedModuleLabel,
@@ -66,7 +66,7 @@ export function SidebarShell() {
     );
   }
 
-  const mainWidth = isMainCollapsed
+  const mainWidth = isMainShrunk
     ? SIDEBAR_DIMENSIONS.MAIN_COLLAPSED_WIDTH
     : SIDEBAR_DIMENSIONS.MAIN_WIDTH;
   const subWidth = showSub ? SIDEBAR_DIMENSIONS.SUB_WIDTH : 0;

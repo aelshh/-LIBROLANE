@@ -10,7 +10,7 @@ export function MainSidebar() {
   const location = useLocation();
   const {
     isMobile,
-    isMainCollapsed,
+    isMainShrunk,
     isSubSidebarOpen,
     expandedModuleLabel,
     openModuleSub,
@@ -19,7 +19,7 @@ export function MainSidebar() {
     closeSubSidebar,
   } = useSidebar();
 
-  const collapsed = isMainCollapsed && !isMobile;
+  const collapsed = isMainShrunk;
 
   const handleGroupClick = (moduleLabel: string) => {
     const isOpen = expandedModuleLabel === moduleLabel && isSubSidebarOpen;
@@ -40,7 +40,7 @@ export function MainSidebar() {
   return (
     <div
       className={cn(
-        "relative flex h-full shrink-0 flex-col overflow-visible border-r border-border bg-sidebar",
+        "relative flex h-full shrink-0 flex-col overflow-visible border-r border-border bg-sidebar transition-[width] duration-300 ease-in-out",
         collapsed ? "w-16" : "w-60",
       )}
     >
