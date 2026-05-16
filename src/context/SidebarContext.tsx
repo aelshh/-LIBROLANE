@@ -17,6 +17,7 @@ type SidebarContextValue = {
   isMobile: boolean;
   isDrawerOpen: boolean;
   isMainCollapsed: boolean;
+  isMainShrunk: boolean;
   isSubSidebarOpen: boolean;
   expandedModuleLabel: string | null;
   mobileShowSub: boolean;
@@ -136,6 +137,10 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleMainCollapsed = useCallback(() => {
+    if (isSubSidebarOpen) {
+      setIsSubSidebarOpen(false);
+      return;
+    }
     setIsMainCollapsed((prev) => {
       const next = !prev;
       try {
@@ -145,9 +150,8 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
       }
       return next;
     });
-    // Closing main sidebar also closes sub-sidebar
     setIsSubSidebarOpen(false);
-  }, []);
+  }, [isSubSidebarOpen]);
 
   const openModuleSub = useCallback((moduleLabel: string) => {
     setExpandedModuleLabel(moduleLabel);
@@ -158,20 +162,34 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     setIsSubSidebarOpen(false);
   }, []);
 
+  const isMainShrunk = useMemo(
+    () =>
+      !isMobile &&
+      (isMainCollapsed ||
+        (isSubSidebarOpen && expandedModuleLabel !== null)),
+    [isMobile, isMainCollapsed, isSubSidebarOpen, expandedModuleLabel],
+  );
+
   const sidebarWidth = useMemo(() => {
     if (isMobile) return 0;
-    const mainW = isMainCollapsed
+    const mainW = isMainShrunk
       ? MAIN_COLLAPSED_WIDTH + TOGGLE_FLOAT_OFFSET
       : MAIN_WIDTH + TOGGLE_FLOAT_OFFSET;
     const subW = isSubSidebarOpen && expandedModuleLabel ? SUB_WIDTH : 0;
     return mainW + subW;
-  }, [isMobile, isMainCollapsed, isSubSidebarOpen, expandedModuleLabel]);
+  }, [
+    isMobile,
+    isMainShrunk,
+    isSubSidebarOpen,
+    expandedModuleLabel,
+  ]);
 
   const value = useMemo<SidebarContextValue>(
     () => ({
       isMobile,
       isDrawerOpen,
       isMainCollapsed,
+      isMainShrunk,
       isSubSidebarOpen,
       expandedModuleLabel,
       mobileShowSub,
@@ -187,6 +205,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
       isMobile,
       isDrawerOpen,
       isMainCollapsed,
+      isMainShrunk,
       isSubSidebarOpen,
       expandedModuleLabel,
       mobileShowSub,
