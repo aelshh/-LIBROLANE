@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* Librolane ERP UI Design System v1.0 — Notion-inspired tokens */
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+
+  --color-charcoal: #37352f;
+  --color-muted: #787774;
+  --color-accent: #2383e2;
+  --color-error: #e03e3e;
+  --color-sidebar: #f7f7f5;
+  --color-sidebar-active: #e8e8e8;
+  --color-border: #e9e9e7;
+  --color-hover: #f1f1ef;
+  --color-input-bg: #f1f1ef;
+  --color-card-border: #ededed;
+
+  --color-pastel-fees: #fdebec;
+  --color-pastel-fees-icon: #e03e3e;
+  --color-pastel-attendance: #edf3ec;
+  --color-pastel-attendance-icon: #0f7b6c;
+  --color-pastel-students: #e7f3f8;
+  --color-pastel-students-icon: #2383e2;
+  --color-pastel-exams: #fff0e0;
+  --color-pastel-exams-icon: #d9730d;
+  --color-pastel-notice: #fff9e3;
+  --color-pastel-notice-icon: #dfab01;
+  --color-pastel-staff: #f4eefd;
+  --color-pastel-staff-icon: #9065b0;
+  --color-pastel-inventory: #f1f1ef;
+  --color-pastel-inventory-icon: #787774;
+  --color-pastel-analytics: #e8f5e9;
+  --color-pastel-analytics-icon: #2e7d32;
+
+  --radius-lg: 8px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white font-sans text-base font-normal text-charcoal antialiased;
+  }
+
+  a {
+    @apply text-accent transition-colors;
+  }
+
+  a:hover {
+    @apply underline;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-base font-bold text-charcoal;
+  }
+
+  .section-heading {
+    @apply text-sm font-semibold text-charcoal;
+  }
+
+  .label-text {
+    @apply text-sm font-medium text-muted;
+  }
+
+  .body-text {
+    @apply text-sm font-normal text-charcoal;
+  }
+
+  .erp-card {
+    @apply rounded-lg border border-card-border bg-white;
+  }
+
+  .erp-card-pastel {
+    @apply rounded-lg border border-card-border transition-all duration-200;
+  }
+
+  .erp-card-pastel:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .erp-table-wrap {
+    @apply overflow-hidden rounded-lg border border-card-border;
+  }
+
+  .erp-table {
+    @apply w-full text-left text-sm;
+  }
+
+  .erp-table thead {
+    @apply bg-sidebar;
+  }
+
+  .erp-table th {
+    @apply px-4 py-3 font-medium text-charcoal;
+  }
+
+  .erp-table tbody tr {
+    @apply border-t border-border transition-colors hover:bg-hover;
+  }
+
+  .erp-table td {
+    @apply px-4 py-3;
+  }
+}
+
+@layer utilities {
+  .skeleton-pulse {
+    @apply animate-pulse bg-hover;
+  }
+}
